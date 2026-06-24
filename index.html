@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洪啟順（阿洪）・租易成房屋・線上預約</title>
+<meta name="description" content="竹北租屋阿洪，住家店面免費估價。線上預約洪啟順一對一諮詢：租屋、買房、賣房、免費估價。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.6.0/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: #f4f6f4;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .page {
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ── 名片區 ── */
+  .card-section {
+    background: #fff;
+    border: 1px solid #e4ede9;
+    border-radius: 16px;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(15,110,86,0.06);
+  }
+
+  .avatar {
+    width: 86px; height: 86px; border-radius: 50%;
+    background: #d4f0e6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 600; color: #0f6e56;
+    margin: 0 auto 1rem;
+    border: 3px solid #a8dece;
+  }
+
+  .name { font-size: 24px; font-weight: 600; color: #111; }
+  .title-tag {
+    font-size: 14px; color: #6b7c75;
+    margin: 5px 0 14px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .dot { color: #a8dece; }
+
+  .tagline {
+    font-size: 15px; color: #3a5c51;
+    line-height: 1.7; margin-bottom: 1.5rem;
+    background: #f0faf6; border-radius: 10px; padding: 10px 14px;
+  }
+
+  .cta-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 1.25rem; }
+
+  .btn-book {
+    background: #0f6e56; color: #fff; border: none;
+    padding: 11px 20px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+    text-decoration: none;
+  }
+  .btn-book:hover { background: #085041; }
+
+  .btn-line {
+    background: #06C755; color: #fff; border: none;
+    padding: 11px 20px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+    text-decoration: none;
+  }
+  .btn-line:hover { background: #05a847; }
+
+  .contact-list {
+    display: flex; flex-direction: column; gap: 8px;
+    border-top: 1px solid #edf4f1; padding-top: 1.1rem;
+    text-align: left;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13.5px; color: #4a6b5e;
+  }
+  .contact-item i { font-size: 17px; color: #0f6e56; flex-shrink: 0; }
+  .contact-item a { color: #0f6e56; text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* ── 預約表單區 ── */
+  .booking-section {
+    background: #fff;
+    border: 1px solid #e4ede9;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(15,110,86,0.06);
+  }
+
+  .booking-header {
+    text-align: center; margin-bottom: 1.5rem;
+    padding-bottom: 1rem; border-bottom: 1px solid #edf4f1;
+  }
+  .booking-header h2 { font-size: 17px; font-weight: 600; color: #111; }
+  .booking-header p { font-size: 13px; color: #6b7c75; margin-top: 4px; }
+
+  .step-block { margin-bottom: 1.75rem; }
+
+  .step-title {
+    font-size: 14px; font-weight: 600; color: #0f6e56;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #0f6e56; color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .method-card {
+    border: 1px solid #ddeee7;
+    border-radius: 10px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: center;
+    background: #fafcfb;
+    transition: all 0.15s;
+  }
+  .method-card:hover { border-color: #0f6e56; background: #f0faf6; }
+  .method-card.selected { border: 2px solid #0f6e56; background: #e8f7f0; }
+  .method-card .mc-icon { font-size: 22px; color: #0f6e56; margin-bottom: 5px; }
+  .method-card .mc-label { font-size: 13px; color: #111; font-weight: 600; }
+  .method-card .mc-sub { font-size: 11px; color: #6b7c75; margin-top: 2px; }
+
+  .field-group { margin-bottom: 14px; }
+  .field-label {
+    font-size: 13px; color: #4a6b5e; font-weight: 500;
+    margin-bottom: 6px; display: block;
+  }
+  .required { color: #e24b4a; margin-left: 2px; }
+
+  input[type="text"],
+  input[type="tel"],
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d5e8e0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #fafcfb;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus,
+  input[type="tel"]:focus,
+  textarea:focus { border-color: #0f6e56; background: #fff; }
+  textarea { resize: vertical; min-height: 75px; line-height: 1.6; }
+
+  .gender-row { display: flex; gap: 8px; }
+  .gender-btn {
+    flex: 1; padding: 9px;
+    border: 1px solid #d5e8e0;
+    border-radius: 8px;
+    background: #fafcfb;
+    font-size: 13px; cursor: pointer; color: #1a1a1a;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .gender-btn:hover { border-color: #0f6e56; }
+  .gender-btn.selected { border: 2px solid #0f6e56; background: #e8f7f0; color: #0f6e56; font-weight: 600; }
+
+  .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; cursor: pointer; color: #222;
+    padding: 8px 10px; border-radius: 8px;
+    border: 1px solid #edf4f1; background: #fafcfb;
+    transition: background 0.12s;
+  }
+  .check-item:hover { background: #f0faf6; }
+  .check-item input[type="checkbox"] {
+    width: 17px; height: 17px;
+    accent-color: #0f6e56;
+    flex-shrink: 0;
+    margin: 0; padding: 0;
+    border: none; border-radius: 0;
+    background: none;
+  }
+
+  .urgency-row { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .urgency-opt {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; cursor: pointer; color: #222;
+    padding: 9px 10px; border-radius: 8px;
+    border: 1px solid #edf4f1; background: #fafcfb;
+  }
+  .urgency-opt:hover { background: #f0faf6; }
+  .urgency-opt input[type="radio"] {
+    width: 17px; height: 17px; accent-color: #0f6e56;
+    flex-shrink: 0; margin: 0; padding: 0;
+  }
+
+  .submit-btn {
+    width: 100%; padding: 14px;
+    background: #0f6e56; color: #fff; border: none;
+    border-radius: 10px;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    margin-top: 0.5rem; letter-spacing: 0.5px;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .submit-btn:hover { background: #085041; }
+  .submit-btn:disabled { background: #9fd4c4; cursor: default; }
+
+  .hint {
+    font-size: 12.5px; color: #7a9088; text-align: center;
+    margin-top: 12px; line-height: 1.7;
+  }
+  .hint a { color: #0f6e56; text-decoration: none; }
+  .hint a:hover { text-decoration: underline; }
+
+  .success-msg {
+    display: none;
+    background: #e8f7f0; border: 1px solid #5dcaa5;
+    border-radius: 10px;
+    padding: 1.25rem; text-align: center;
+    font-size: 15px; color: #0f6e56; margin-top: 1rem;
+    line-height: 1.7;
+  }
+  .success-msg i { font-size: 28px; display: block; margin-bottom: 8px; }
+
+  .footer {
+    text-align: center;
+    font-size: 12px; color: #9ab0a7;
+    padding-top: 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- 名片區 -->
+  <div class="card-section">
+    <div class="avatar">洪</div>
+    <div class="name">洪啟順（阿洪）</div>
+    <div class="title-tag">
+      租易成房屋 <span class="dot">·</span> 資深業務
+    </div>
+    <div class="tagline">
+      竹北租屋阿洪<br>住家店面免費估價
+    </div>
+
+    <div class="cta-row">
+      <a class="btn-book" href="#booking">
+        <i class="ti ti-calendar"></i> 線上預約諮詢
+      </a>
+      <a class="btn-line" href="https://line.me/R/ti/p/@932tpoig" target="_blank">
+        <i class="ti ti-brand-line"></i> 加 LINE
+      </a>
+    </div>
+
+    <div class="contact-list">
+      <div class="contact-item">
+        <i class="ti ti-phone"></i>
+        <a href="tel:0952081887">0952-081-887</a>
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-building-store"></i>
+        租易成房屋
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-map-pin"></i>
+        竹北市文愛街 123 號
+      </div>
+      <div class="contact-item">
+        <i class="ti ti-brand-line"></i>
+        <a href="https://line.me/R/ti/p/@932tpoig" target="_blank">LINE：@932tpoig</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 預約表單區 -->
+  <div class="booking-section" id="booking">
+
+    <div class="booking-header">
+      <h2>線上預約諮詢</h2>
+      <p>選個方便的方式，留下需求，阿洪為你準備好</p>
+    </div>
+
+    <!-- 步驟一：見面方式 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">1</span> 見面方式</div>
+      <div class="method-grid">
+        <div class="method-card selected" onclick="selectMethod(this)">
+          <div class="mc-icon"><i class="ti ti-building"></i></div>
+          <div class="mc-label">公司面談</div>
+          <div class="mc-sub">文愛街門市</div>
+        </div>
+        <div class="method-card" onclick="selectMethod(this)">
+          <div class="mc-icon"><i class="ti ti-phone"></i></div>
+          <div class="mc-label">電話聯繫</div>
+          <div class="mc-sub">阿洪主動來電</div>
+        </div>
+        <div class="method-card" onclick="selectMethod(this)">
+          <div class="mc-icon"><i class="ti ti-video"></i></div>
+          <div class="mc-label">線上視訊</div>
+          <div class="mc-sub">LINE / Google Meet</div>
+        </div>
+        <div class="method-card" onclick="selectMethod(this)">
+          <div class="mc-icon"><i class="ti ti-home-search"></i></div>
+          <div class="mc-label">現場帶看</div>
+          <div class="mc-sub">物件現場</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步驟二：填寫資料 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">2</span> 你的資料</div>
+
+      <div class="field-group">
+        <label class="field-label">姓名<span class="required">*</span></label>
+        <input type="text" id="f-name" placeholder="請輸入姓名" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">性別<span class="required">*</span></label>
+        <div class="gender-row">
+          <button type="button" class="gender-btn" onclick="selectGender(this)">先生</button>
+          <button type="button" class="gender-btn" onclick="selectGender(this)">女士</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">電話<span class="required">*</span></label>
+        <input type="tel" id="f-phone" placeholder="0900-000-000" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">LINE ID（選填）</label>
+        <input type="text" id="f-line" placeholder="LINE ID" />
+      </div>
+    </div>
+
+    <!-- 步驟三：需求 -->
+    <div class="step-block">
+      <div class="step-title"><span class="step-num">3</span> 想聊什麼？</div>
+
+      <div class="checkbox-group">
+        <label class="check-item"><input type="checkbox"> 租屋（我要找房租）</label>
+        <label class="check-item"><input type="checkbox"> 出租（我有房要出租）</label>
+        <label class="check-item"><input type="checkbox"> 買房</label>
+        <label class="check-item"><input type="checkbox"> 賣房</label>
+        <label class="check-item"><input type="checkbox"> 免費估價（住家／店面）</label>
+        <label class="check-item"><input type="checkbox"> 法律 / 權狀諮詢</label>
+        <label class="check-item"><input type="checkbox"> 其他</label>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <div class="field-label">你大概多急？</div>
+        <div class="urgency-row">
+          <label class="urgency-opt"><input type="radio" name="urgency"> 越快越好（這個月）</label>
+          <label class="urgency-opt"><input type="radio" name="urgency"> 1–3 個月內</label>
+          <label class="urgency-opt"><input type="radio" name="urgency"> 先了解、還不急</label>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top: 1rem;">
+        <label class="field-label">備註（選填）</label>
+        <textarea id="f-note" placeholder="預算、地區、物件條件或其他需求…"></textarea>
+      </div>
+    </div>
+
+    <button type="button" class="submit-btn" id="submit-btn" onclick="submitForm()">確認預約</button>
+
+    <p class="hint">
+      送出後阿洪會收到通知，盡快與您聯繫<br>
+      不想填表？直接撥 <a href="tel:0952081887"><strong>0952-081-887</strong></a>
+      或 <a href="https://line.me/R/ti/p/@932tpoig" target="_blank">加 LINE @932tpoig</a>
+    </p>
+
+    <div class="success-msg" id="success-msg">
+      <i class="ti ti-circle-check"></i>
+      預約成功！<br>阿洪將盡快與您聯繫，感謝您的信任 🙏
+    </div>
+  </div>
+
+  <div class="footer">© 洪啟順・租易成房屋</div>
+
+</div>
+
+<script>
+  function selectMethod(el) {
+    document.querySelectorAll('.method-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function selectGender(el) {
+    document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    if (!name || !phone) {
+      alert('請填寫姓名與電話，阿洪才能聯繫您 😊');
+      return;
+    }
+    document.getElementById('submit-btn').disabled = true;
+    document.getElementById('success-msg').style.display = 'block';
+    document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.querySelector('a[href="#booking"]').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
